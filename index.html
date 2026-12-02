@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema básico de ventas de Tienda El Ahorro.">
+  <title>Tienda El Ahorro | Sistema de ventas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <div>
+        <p class="eyebrow">EET N°1 Coronel Brandsen · 7mo 5ta</p>
+        <h1>Tienda El Ahorro</h1>
+        <p class="subtitle">Sistema básico de ventas</p>
+      </div>
+      <span class="student-name">[Nombre y Apellido]</span>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <section class="panel" id="seccion-productos" aria-labelledby="titulo-productos">
+      <div class="section-heading">
+        <div><p class="section-kicker">Catálogo</p><h2 id="titulo-productos">Registrar productos</h2></div>
+        <span class="section-icon" aria-hidden="true">＋</span>
+      </div>
+      <p class="help-text">Completá los datos para incorporar un artículo al inventario.</p>
+      <form id="formulario-producto" novalidate>
+        <div class="form-grid">
+          <label class="field field-wide" for="nombre-producto">Nombre del producto
+            <input id="nombre-producto" name="nombre" type="text" maxlength="60" placeholder="Ej.: Yerba mate 1 kg" required>
+          </label>
+          <label class="field" for="precio-producto">Precio ($)
+            <input id="precio-producto" name="precio" type="number" min="0.01" step="0.01" placeholder="0,00" required>
+          </label>
+          <label class="field" for="stock-producto">Stock inicial
+            <input id="stock-producto" name="stock" type="number" min="0" step="1" placeholder="0" required>
+          </label>
+          <label class="field" for="categoria-producto">Categoría
+            <select id="categoria-producto" name="categoria" required>
+              <option value="">Seleccioná una categoría</option>
+              <option>Almacén</option><option>Bebidas</option><option>Limpieza</option><option>Perfumería</option><option>Otros</option>
+            </select>
+          </label>
+          <label class="field" for="codigo-producto">Código / referencia
+            <input id="codigo-producto" name="codigo" type="text" maxlength="20" placeholder="Opcional">
+          </label>
+        </div>
+        <button class="button button-add" type="submit">Agregar producto</button>
+      </form>
+      <div id="mensaje-productos" class="notice" role="status" aria-live="polite" hidden></div>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Productos registrados y stock disponible</caption>
+          <thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Acción</th></tr></thead>
+          <tbody id="lista-productos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="seccion-carrito" aria-labelledby="titulo-carrito">
+      <div class="section-heading">
+        <div><p class="section-kicker">Venta actual</p><h2 id="titulo-carrito">Carrito</h2></div>
+        <span class="section-icon cart-icon" aria-hidden="true">▣</span>
+      </div>
+      <p class="help-text">Agregá productos desde el catálogo y ajustá las cantidades.</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Productos de la venta actual</caption>
+          <thead><tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Importe</th><th>Acción</th></tr></thead>
+          <tbody id="lista-carrito"></tbody>
+        </table>
+      </div>
+      <p id="carrito-vacio" class="empty-state">Todavía no agregaste productos.</p>
+    </section>
+
+    <section class="panel totals-panel" id="seccion-totales" aria-labelledby="titulo-totales">
+      <div class="section-heading">
+        <div><p class="section-kicker">Resumen de compra</p><h2 id="titulo-totales">Descuentos y totales</h2></div>
+        <span class="section-icon total-icon" aria-hidden="true">$</span>
+      </div>
+      <div class="discount-options">
+        <label class="check-option"><input type="checkbox" id="pago-contado"> <span><strong>Pago al contado</strong><small>10% de descuento</small></span></label>
+        <label class="check-option"><input type="checkbox" id="cliente-frecuente"> <span><strong>Cliente frecuente</strong><small>5% de descuento</small></span></label>
+        <p class="discount-hint">Se suma 15% de descuento automáticamente cuando el subtotal supera $50.000. Los descuentos se acumulan hasta un máximo del 20%.</p>
+      </div>
+      <dl class="totals-list">
+        <div><dt>Subtotal</dt><dd id="valor-subtotal">$ 0,00</dd></div>
+        <div><dt>Descuento <span id="porcentaje-descuento">(0%)</span></dt><dd id="valor-descuento">− $ 0,00</dd></div>
+        <div><dt>Base imponible</dt><dd id="valor-base">$ 0,00</dd></div>
+        <div><dt>IVA (21%)</dt><dd id="valor-iva">$ 0,00</dd></div>
+        <div class="grand-total"><dt>Total final</dt><dd id="valor-total">$ 0,00</dd></div>
+      </dl>
+      <div class="checkout-actions"><button class="button button-finish" id="boton-finalizar" type="button">Finalizar venta</button></div>
+      <div id="mensaje-venta" class="notice" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="panel ticket-panel" id="seccion-ticket" aria-labelledby="titulo-ticket">
+      <div class="section-heading">
+        <div><p class="section-kicker">Comprobante</p><h2 id="titulo-ticket">Ticket de venta</h2></div>
+        <span class="section-icon ticket-icon" aria-hidden="true">▤</span>
+      </div>
+      <p id="ticket-placeholder" class="empty-state">Al finalizar una venta, acá aparecerá el ticket con su resumen.</p>
+      <article id="ticket" class="ticket" aria-live="polite" hidden>
+        <div class="ticket-brand"><h3>Tienda El Ahorro</h3><p>Comprobante de venta · EET N°1 Coronel Brandsen</p></div>
+        <p class="ticket-meta">Venta <strong id="ticket-numero"></strong><br><span id="ticket-fecha"></span></p>
+        <div id="ticket-detalle" class="ticket-detail"></div>
+        <dl class="ticket-totals">
+          <div><dt>Subtotal</dt><dd id="ticket-subtotal"></dd></div>
+          <div><dt>Descuento</dt><dd id="ticket-descuento"></dd></div>
+          <div><dt>IVA (21%)</dt><dd id="ticket-iva"></dd></div>
+          <div class="grand-total"><dt>Total pagado</dt><dd id="ticket-total"></dd></div>
+        </dl>
+        <p id="ticket-descuentos-aplicados" class="ticket-note"></p>
+        <p class="ticket-thanks">¡Gracias por elegirnos!</p>
+      </article>
+      <div class="ticket-actions"><button class="button button-print" id="boton-imprimir" type="button" disabled>Imprimir ticket</button><button class="button button-new" id="boton-nueva-venta" type="button" disabled>Nueva venta</button></div>
+      <p class="history-note">Las ventas finalizadas se guardan en este dispositivo.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p>Trabajo práctico · Diseño e Implementación de Sitios Web · 7mo 5ta</p><p>EET N°1 Coronel Brandsen · [Nombre y Apellido]</p></footer>
+</body>
+</html>

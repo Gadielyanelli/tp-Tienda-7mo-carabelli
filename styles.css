@@ -1,0 +1,83 @@
+/* REQUISITO: reset de márgenes y fondo general solicitado. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { font-family: "Segoe UI", Arial, sans-serif; color: #333; background: #f5f5f5; font-synthesis: none; }
+body { min-width: 320px; line-height: 1.5; background: #f5f5f5; }
+.site-header { color: #fff; background: linear-gradient(120deg, #667eea, #764ba2); padding: 30px 22px; box-shadow: 0 3px 12px #3332; }
+.header-content { max-width: 1100px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.eyebrow, .section-kicker { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .84; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.15; margin: 4px 0; }
+.subtitle { opacity: .9; }
+.student-name { border: 1px solid #ffffff70; border-radius: 20px; padding: 7px 13px; white-space: nowrap; font-size: .9rem; }
+.page-content { width: min(1100px, calc(100% - 32px)); margin: 28px auto 42px; display: grid; gap: 22px; }
+.panel { background: #fff; border-radius: 14px; padding: clamp(18px, 3vw, 28px); box-shadow: 0 5px 22px #25254a0d; animation: appear .45s ease both; }
+.panel:nth-child(2) { animation-delay: .05s; }.panel:nth-child(3) { animation-delay: .1s; }.panel:nth-child(4) { animation-delay: .15s; }
+@keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.section-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+.section-kicker { color: #667eea; opacity: 1; margin-bottom: 2px; }
+h2 { font-size: 1.35rem; line-height: 1.25; }
+.section-icon { display: grid; place-items: center; width: 42px; height: 42px; background: #667eea18; color: #667eea; border-radius: 12px; font-size: 1.5rem; font-weight: 700; }
+.cart-icon { color: #764ba2; background: #764ba218; }.total-icon { color: #218838; background: #28a74518; }.ticket-icon { color: #138496; background: #17a2b818; }
+.help-text { color: #737783; font-size: .92rem; margin: 7px 0 19px; }
+.form-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.field { display: grid; gap: 6px; color: #444; font-size: .88rem; font-weight: 600; }
+.field-wide { grid-column: span 2; }
+input, select { min-height: 42px; width: 100%; border: 1px solid #d8dbe3; background: #fff; color: #333; border-radius: 8px; padding: 9px 11px; font: inherit; outline: none; }
+input:focus, select:focus { border-color: #667eea; box-shadow: 0 0 0 3px #667eea20; }
+input[type="checkbox"] { accent-color: #667eea; width: 18px; min-height: 18px; height: 18px; }
+.button { min-height: 42px; padding: 10px 16px; border: 0; border-radius: 8px; color: #fff; font: inherit; font-weight: 700; cursor: pointer; transition: filter .18s ease, transform .18s ease; }
+.button:hover:not(:disabled) { filter: brightness(.93); transform: translateY(-1px); }
+.button:focus-visible { outline: 3px solid #3338; outline-offset: 2px; }
+.button:disabled { opacity: .48; cursor: not-allowed; }
+.button-add { background: #667eea; margin-top: 15px; }
+.button-cart { background: #764ba2; padding: 7px 11px; min-height: 34px; }
+.button-remove { background: #dc3545; padding: 7px 11px; min-height: 34px; }
+.button-finish { background: #28a745; width: 100%; }
+.button-print { background: #17a2b8; }
+.button-new { color: #4e5360; background: #e9ebf0; }
+.table-wrap { overflow-x: auto; margin-top: 21px; }
+table { width: 100%; min-width: 570px; border-collapse: collapse; text-align: left; font-size: .9rem; }
+th { color: #626777; background: #f7f8fb; font-size: .78rem; letter-spacing: .035em; text-transform: uppercase; }
+th, td { padding: 12px 10px; border-bottom: 1px solid #eceef2; vertical-align: middle; }
+tbody tr:last-child td { border-bottom: 0; }
+.product-title { display: block; font-weight: 700; }.product-code { display: block; color: #858a96; font-size: .76rem; }
+.category-tag { display: inline-block; border-radius: 20px; padding: 3px 8px; background: #f0f1f7; font-size: .78rem; white-space: nowrap; }.category-tag.bebidas { color: #1769aa; background: #e4f2ff; }.category-tag.almacen { color: #6651a1; background: #f0eaff; }.category-tag.limpieza { color: #218838; background: #e7f5e9; }.category-tag.perfumeria { color: #a04479; background: #fbeaf4; }.category-tag.otros { color: #606774; }
+.table-empty { text-align: center; color: #858a96; padding: 22px; }
+.stock-low { color: #b45309; font-weight: 700; }
+.quantity-input { width: 78px; min-height: 36px; padding: 6px; }
+.row-actions { display: flex; gap: 6px; }
+.empty-state { color: #7a7f8b; background: #f8f9fb; border-radius: 9px; padding: 16px; margin-top: 14px; text-align: center; }
+.discount-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+.check-option { display: flex; align-items: flex-start; gap: 10px; padding: 13px; border: 1px solid #e6e8ef; border-radius: 9px; cursor: pointer; }
+.check-option input { margin-top: 2px; }.check-option span { display: grid; }.check-option small { color: #747987; }
+.discount-hint { grid-column: 1 / -1; background: #fff3cd; border-radius: 8px; padding: 10px 12px; color: #725c19; font-size: .86rem; }
+.totals-list, .ticket-totals { display: grid; gap: 0; }
+.totals-list > div, .ticket-totals > div { display: flex; justify-content: space-between; gap: 15px; padding: 9px 2px; border-bottom: 1px solid #eceef2; }
+.totals-list dd, .ticket-totals dd { font-variant-numeric: tabular-nums; font-weight: 600; }
+.grand-total { font-size: 1.12rem; border-bottom: 0 !important; padding-top: 14px !important; color: #218838; font-weight: 800; }
+.checkout-actions { margin-top: 14px; }
+.notice { margin-top: 13px; padding: 11px 13px; border-radius: 8px; font-size: .9rem; }
+.notice[hidden], [hidden] { display: none !important; }
+.notice-success { color: #155724; background: #d4edda; }
+.notice-error { color: #721c24; background: #f8d7da; }
+.notice-warning { color: #856404; background: #fff3cd; }
+.ticket { max-width: 580px; margin: 18px auto 0; border: 1px dashed #b7bbc4; border-radius: 10px; padding: 22px; font-size: .9rem; }
+.ticket-brand { text-align: center; padding-bottom: 14px; border-bottom: 1px dashed #c7cad1; }.ticket-brand h3 { font-size: 1.35rem; }.ticket-brand p, .ticket-meta { color: #646a75; font-size: .82rem; }
+.ticket-meta { padding: 12px 0; }.ticket-line { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dotted #d8dae0; }.ticket-line small { display: block; color: #737783; }.ticket-line-total { white-space: nowrap; font-weight: 700; }
+.ticket-totals { border-top: 1px dashed #c7cad1; padding-top: 9px; }.ticket-note { color: #666b75; margin-top: 10px; font-size: .82rem; }.ticket-thanks { text-align: center; margin-top: 16px; font-weight: 700; }
+.ticket-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }.history-note { color: #858a96; font-size: .8rem; margin-top: 12px; }
+.site-footer { background: #fff; border-top: 1px solid #e8e9ed; padding: 18px; text-align: center; color: #737783; font-size: .82rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* REQUISITO: diseño adaptable para celulares y pantallas de escritorio. */
+@media (max-width: 700px) { .header-content { align-items: flex-start; flex-direction: column; gap: 12px; }.form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }.page-content { width: min(100% - 20px, 1100px); margin-top: 15px; gap: 14px; }.panel { padding: 17px; }.discount-options { grid-template-columns: 1fr; }.discount-hint { grid-column: auto; } }
+@media (max-width: 430px) { .field-wide { grid-column: span 2; }.form-grid { gap: 11px; }.ticket-actions .button { flex: 1; } }
+/* REQUISITO: al imprimir se muestra únicamente el ticket de la venta. */
+@media print {
+  body { background: #fff; color: #000; }
+  body * { visibility: hidden !important; }
+  #seccion-ticket, #seccion-ticket * { visibility: visible !important; }
+  #seccion-ticket { position: absolute; inset: 0 auto auto 0; width: 100%; margin: 0; padding: 0; box-shadow: none; border: 0; }
+  #seccion-ticket .section-heading, #ticket-placeholder, .ticket-actions, .history-note { display: none !important; }
+  #ticket { display: block !important; max-width: 100%; margin: 0; border: 0; padding: 8mm; }
+  .ticket-line, .ticket-totals > div { break-inside: avoid; }
+  @page { margin: 12mm; }
+}
